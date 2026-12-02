@@ -120,6 +120,9 @@ fbq('track', 'PageView');
 .tk-valg .valg.inkl{ cursor:default; }
 .tk-valg .valg.inkl .flade{ opacity:.55; }
 .tk-valg .valg.inkl small{ color:var(--champagne); }
+.tk-valg .valg.slukket{ cursor:not-allowed; }
+.tk-valg .valg.slukket .flade{ opacity:.35; }
+.tk-valg .valg.slukket .saeder{ visibility:hidden; }
 .saeder{ display:none; grid-column:2; margin-top:8px; align-items:center; gap:10px; font-size:.84rem; color:var(--tekst); }
 .tk-valg input:checked + .flade .saeder{ display:flex; }
 .saeder button{ width:30px; height:30px; border-radius:var(--r); border:1px solid var(--linje-2); background:var(--grafit); cursor:pointer; font-size:1rem; line-height:1; }
@@ -495,12 +498,12 @@ html.vinter-paa .menu-panel{ padding-top:calc(108px + var(--vinter-h,38px)); }
       med:['Alt fra Full Detail, mere grundigt','Læderbehandling','Plastikpleje'] },
   ];
   const TILKOEB = [
-    { id:'saede', navn:'Sæderens', pris:80, prSaede:true, bes:'80 kr pr. sæde' },
-    { id:'voks',  navn:'Voksbehandling', pris:185, bes:'185 kr · glans og vandafvisning' },
-    { id:'plastu',navn:'Udvendig plastikfornyer', pris:125, bes:'125 kr · kofangere og lister' },
-    { id:'laeder',navn:'Læderbehandling', pris:125, inPremium:true, bes:'125 kr' },
-    { id:'plasti',navn:'Plastikpleje', pris:185, inPremium:true, bes:'185 kr · indvendig plast' },
-    { id:'hund',  navn:'Fjernelse af hundehår', note:true, bes:'149–399 kr · vurderes på stedet' },
+    { id:'saede', navn:'Sæderens', pris:80, prSaede:true, del:'inde', bes:'80 kr pr. sæde' },
+    { id:'voks',  navn:'Voksbehandling', pris:185, del:'ude', bes:'185 kr · glans og vandafvisning' },
+    { id:'plastu',navn:'Udvendig plastikfornyer', pris:125, del:'ude', bes:'125 kr · kofangere og lister' },
+    { id:'laeder',navn:'Læderbehandling', pris:125, inPremium:true, del:'inde', bes:'125 kr' },
+    { id:'plasti',navn:'Plastikpleje', pris:185, inPremium:true, del:'inde', bes:'185 kr · indvendig plast' },
+    { id:'hund',  navn:'Fjernelse af hundehår', note:true, del:'inde', bes:'149–399 kr · vurderes på stedet' },
   ];
 
   // Planway-deeplinks (én service pr. pakke og størrelse, andre services skjult). Udvendig vask har én fælles service.
@@ -546,10 +549,14 @@ html.vinter-paa .menu-panel{ padding-top:calc(108px + var(--vinter-h,38px)); }
     });
     TILKOEB.forEach(t => {
       const lbl = document.querySelector(`[data-tk="${t.id}"]`), inp = lbl.querySelector('input'), sm = lbl.querySelector('small');
-      const inkl = t.inPremium && p.premium;
-      lbl.classList.toggle('inkl', inkl); inp.disabled = inkl;
-      if (inkl) { inp.checked = false; s.tk.delete(t.id); }
-      sm.textContent = inkl ? 'Med i premiumpakken' : t.bes;
+      // Udvendige tilkøb kræver udvendig vask, indvendige kræver indvendig rengøring
+      const muligt = t.del === 'ude' ? p.id !== 'indv' && p.id !== 'pindv' : p.id !== 'udv';
+      const inkl = !!(muligt && t.inPremium && p.premium);
+      lbl.classList.toggle('inkl', inkl); lbl.classList.toggle('slukket', !muligt);
+      inp.disabled = inkl || !muligt;
+      if (inp.disabled) { inp.checked = false; s.tk.delete(t.id); }
+      sm.textContent = inkl ? 'Med i premiumpakken'
+        : !muligt ? (t.del === 'ude' ? 'Kun med udvendig vask' : 'Kun med indvendig rengøring') : t.bes;
     });
     const maks = s.str === 'syv' ? 7 : 5;
     s.saeder = Math.min(Math.max(s.saeder, 1), maks);
