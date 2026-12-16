@@ -21,7 +21,7 @@ Priserne er for lille / mellem / stor / 7-personers bil.
 - [Full Detail](https://direktedetailing.dk/full-detail.html): 1.060 / 1.185 / 1.299 / 1.435 kr. Udvendig vask og indvendig rengøring i samme besøg. Den mest valgte pakke.
 - [Premium Indvendig](https://direktedetailing.dk/interi%C3%B8r-reng%C3%B8ring-premium.html): 1.250 / 1.430 / 1.549 / 1.750 kr. Mere grundig indvendig rengøring med læderbehandling og plastikpleje.
 - [Full Detail Premium](https://direktedetailing.dk/full-detail-premium.html): 1.560 / 1.875 / 2.049 / 2.310 kr. Hele bilen, mere grundigt, med læderbehandling og plastikpleje.
-- [Tilkøb](https://direktedetailing.dk/tilk%C3%B8b.html): sæderens 80 kr. pr. sæde, voksbehandling 185 kr., udvendig plastikfornyer 125 kr., læderbehandling 125 kr., indvendig plastikpleje 185 kr. og fjernelse af hundehår 149–399 kr. efter mængden. Voks og udvendig plastikfornyer kræver en udvendig vask. Sæderens er ikke med i nogen af pakkerne.
+- [Tilkøb](https://direktedetailing.dk/tilk%C3%B8b.html): sæderens 80 kr. pr. sæde, voksbehandling 185 kr., udvendig plastikfornyer 125 kr., læderbehandling 125 kr., indvendig plastikpleje 185 kr. og fjernelse af hundehår 149–399 kr. efter mængden. Voks og udvendig plastikfornyer kræver en pakke med udvendig vask. De øvrige kræver en pakke med indvendig rengøring. Sæderens er ikke med i nogen af pakkerne.
 
 ## Priser på polering og keramisk coating
 
@@ -57,7 +57,7 @@ Priserne er for lille / mellem / stor bil. Arbejdet foregår i værkstedet på L
 - [Hvilken bilstørrelse har jeg?](https://direktedetailing.dk/bilstoerrelse.html): bilmodeller i hver prisgruppe.
 - [Hvad koster bilpleje i Svendborg?](https://direktedetailing.dk/hvad-koster-bilpleje.html): alle priser på rengøring og tilkøb.
 - [Hvad koster indvendig rengøring af bil?](https://direktedetailing.dk/hvad-koster-indvendig-rengoering.html): priser, hvad der er med, og hvornår Premium kan betale sig.
-- [Klargøring af bil til salg](https://direktedetailing.dk/klargoer-bilen-til-salg.html): tjekliste til fremvisningen.
+- [Klargøring af bil til salg](https://direktedetailing.dk/klargoer-bilen-til-salg.html): priser på klargøring og en tjekliste til fremvisningen.
 - [Hvad er detailing?](https://direktedetailing.dk/hvad-er-detailing.html): forskellen på bilvask, detailing, polering og coating.
 
 ## Om firmaet
