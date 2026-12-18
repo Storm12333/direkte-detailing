@@ -398,3 +398,7 @@ html.menu-aaben .menu-panel nav a{ opacity:1; transform:none; }
   #CybotCookiebotDialogBodyButtonsWrapper{display:flex!important;flex-direction:row!important;gap:6px!important;}
   #CybotCookiebotDialogBodyButtonsWrapper .CybotCookiebotDialogBodyButton{flex:1 1 0!important;width:auto!important;margin:0!important;padding:12px 4px!important;font-size:14px!important;min-height:44px!important;}
 }
+
+/* Tillidslinje under båndet på ydelsessiderne (18. dec 2026) */
+.baand-tillid{ margin:0; padding:10px 0 12px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:6px 22px; font-family:var(--etikette); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--roeg); }
+.baand-tillid a{ color:var(--kridt); }
